@@ -13,7 +13,6 @@ SOURCES += \
     console.cpp \
     constants.cpp \
     demodialog.cpp \
-    endoom.cpp \
     funcs.cpp \
     historylist.cpp \
     main.cpp \
@@ -35,7 +34,6 @@ HEADERS += \
     console.h \
     constants.h \
     demodialog.h \
-    endoom.h \
     funcs.h \
     historylist.h \
     mainwindow.h \
@@ -48,7 +46,6 @@ HEADERS += \
 FORMS += \
     about.ui \
     console.ui \
-    endoom.ui \
     historylist.ui \
     mainwindow.ui \
     settings.ui
@@ -86,8 +83,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 RESOURCES += \
-    icons.qrc \
-    build
+    icons.qrc
 
 DISTFILES += \
     Style.qml

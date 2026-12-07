@@ -42,7 +42,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     settingsWindow = new Settings;
     consoleWindow = new Console;
     historyListWindow = new historyList;
-    endoomWindow = new endoom;
 
     // The "episode" and "level" boxes can only take 2 numbers
     // This approach also prevents a problem where Qt tried to add spaces to those boxes if no numbers were added
@@ -315,16 +314,6 @@ void MainWindow::finished(int exitCode, QProcess::ExitStatus exitStatus)
         setWindowTitleBar(consoleWindow->winId());
         return;
     }
-
-    if (!endoomString.isEmpty())
-    {
-        endoomWindow->showEndoom(endoomString);
-
-        endoomWindow->show();
-        endoomWindow->activateWindow();
-        endoomWindow->raise();
-        setWindowTitleBar(endoomWindow->winId());
-    }
 }
 
 void MainWindow::readyReadStandardError()
@@ -340,16 +329,7 @@ void MainWindow::readyReadStandardOutput()
     QProcess *p = (QProcess *)sender();
     QByteArray buf = p->readAllStandardOutput();
 
-    QString qs = buf;
-
-    if (qs.indexOf("\033") != -1 || !endoomString.isEmpty())
-    {
-        endoomString += qs;
-    }
-    else
-    {
-        consoleWindow->appendText(buf);
-    }
+    consoleWindow->appendText(buf);
 }
 
 void MainWindow::started() { running = true; }
@@ -617,10 +597,6 @@ void MainWindow::Launch(QStringList arguments)
     }
 
     consoleWindow->clearText();
-    endoomString = "";
-
-    // Fix "ENDOOM" font
-    arguments.append({"-assign", "ansi_endoom=2"});
 
     // clang-format off
 #if defined Q_OS_MACOS

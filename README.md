@@ -47,7 +47,6 @@ Available for Windows, macOS and Linux in [Releases](https://github.com/andrikpo
 - Auto-updating Nyan Doom
 - Ability to read the footer of demos and auto-loading the needed pwads
 - Built in console, removing the need of showing an ugly CMD/Terminal window
-- Endoom support
 - Ease of running -help to see all supported parameters
 - History list of past launched parameters, and loading them back in
 - Saving the current state of the launcher to a file, and loading it back later

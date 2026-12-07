@@ -15,7 +15,6 @@
 #include "console.h"
 #include "constants.h"
 #include "demodialog.h"
-#include "endoom.h"
 #include "funcs.h"
 #include "historylist.h"
 #include "settings.h"
@@ -78,9 +77,6 @@ class MainWindow : public QMainWindow
     Settings *settingsWindow;
     Console *consoleWindow;
     historyList *historyListWindow;
-    endoom *endoomWindow;
-
-    QString endoomString;
 
   public:
     MainWindow(QWidget *parent = nullptr);
