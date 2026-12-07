@@ -37,6 +37,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     // Add event filter to the Launch button. This will allow you to see the current parameters when you hover your mouse
     ui->launchGame_pushButton->installEventFilter(this);
 
+    // Refresh the IWAD list before opening the drop-down
+    ui->iwad_comboBox->installEventFilter(this);
+
     // set the settings and console windows
     aboutWindow = new About;
     settingsWindow = new Settings;
@@ -59,18 +62,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     QShortcut *shortcut3 = new QShortcut(QKeySequence(Qt::Key_W | Qt::CTRL), this, SLOT(close()));
     shortcut3->setAutoRepeat(false);
 
-    QFileInfoList IWADs = findIwads();
-    QStringList IWADnames = findIwads_NiceNames();
-    for (int i = 0; i < IWADs.count(); i++)
-    {
-        ui->iwad_comboBox->addItem(IWADnames[i]);
-        ui->iwad_comboBox->setItemData(ui->iwad_comboBox->count() - 1, IWADs[i].baseName().toLower(), Qt::UserRole);
-        ui->iwad_comboBox->setItemData(ui->iwad_comboBox->count() - 1, IWADs[i].absoluteFilePath(), Qt::ToolTipRole);
-    }
-
-    // If no IWAD found, show a tool tip
-    if (ui->iwad_comboBox->count() == 0) ui->tooltip_textBrowser->show();
-    else ui->tooltip_textBrowser->hide();
+    refreshIwads();
 
     loadSelected();
 
@@ -755,6 +747,12 @@ void MainWindow::keyPressEvent(QKeyEvent *event) // ENTER makes the game start
 
 bool MainWindow::eventFilter(QObject *object, QEvent *ev) // Make ENTER not work on the additional parameters box
 {
+    if (object == ui->iwad_comboBox && ev->type() == QEvent::MouseButtonPress)
+    {
+        refreshIwads();
+        return QWidget::eventFilter(object, ev);
+    }
+
     if (object == (QObject *)ui->launchGame_pushButton)
     {
         // if (ev->type() == QEvent::Enter)

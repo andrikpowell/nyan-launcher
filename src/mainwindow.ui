@@ -1309,6 +1309,7 @@ font: 13pt &quot;Arial&quot;;</string>
     <property name="title">
      <string>Advanced</string>
     </property>
+    <addaction name="actionRefreshIWADs"/>
     <addaction name="actionOpenIWADsFolder"/>
     <addaction name="actionOpenConsole"/>
     <addaction name="actionOpenHistory"/>
@@ -1386,6 +1387,14 @@ font: 13pt &quot;Arial&quot;;</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actionRefreshIWADs">
+   <property name="text">
+    <string>Refresh IWAD list</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+R</string>
    </property>
   </action>
   <action name="action_bat_file">

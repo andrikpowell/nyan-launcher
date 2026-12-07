@@ -526,7 +526,8 @@ void Settings::on_IWADFolders_pushButton_clicked()
 void Settings::on_plusIWADFolders_toolButton_clicked()
 {
     QString dirName = QFileDialog::getExistingDirectory(this, tr("Select IWAD folder"),"~/",QFileDialog::ShowDirsOnly| QFileDialog::DontResolveSymlinks);
-    if(dirName!="")
+    bool folderAdded = !dirName.isEmpty();
+    if(folderAdded)
     {
         ui->IWADFolders_listWidget->addItem(dirName);
     }
@@ -537,12 +538,15 @@ void Settings::on_plusIWADFolders_toolButton_clicked()
         settings->setValue("folder", ui->IWADFolders_listWidget->item(i)->text());
     }
     settings->endArray();
+
+    if (folderAdded) MainWindow::pMainWindow->refreshIwads();
 }
 
 
 void Settings::on_minusIWADFolders_toolButton_clicked()
 {
-    if(ui->IWADFolders_listWidget->count()>2 && ui->IWADFolders_listWidget->currentRow()>1)
+    bool folderRemoved = ui->IWADFolders_listWidget->count()>2 && ui->IWADFolders_listWidget->currentRow()>1;
+    if(folderRemoved)
         ui->IWADFolders_listWidget->takeItem(ui->IWADFolders_listWidget->currentRow());
 
     settings->beginWriteArray("iwadfolders");
@@ -551,6 +555,8 @@ void Settings::on_minusIWADFolders_toolButton_clicked()
         settings->setValue("folder", ui->IWADFolders_listWidget->item(i)->text());
     }
     settings->endArray();
+
+    if (folderRemoved) MainWindow::pMainWindow->refreshIwads();
 }
 
 void Settings::on_remember_checkBox_toggled(bool checked) { settings->setValue("remember", checked); }

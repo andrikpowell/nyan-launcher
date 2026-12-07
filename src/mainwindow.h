@@ -83,6 +83,7 @@ class MainWindow : public QMainWindow
     ~MainWindow();
     static MainWindow *pMainWindow;
     void addPwads(QStringList fileNames);
+    void refreshIwads();
     void keyPressEvent(QKeyEvent *event);
     bool eventFilter(QObject *object, QEvent *ev);
     QComboBox *iwad_comboBox();
@@ -136,6 +137,7 @@ class MainWindow : public QMainWindow
     void on_actionTips_triggered();
     void on_actionOpenHistory_triggered();
     void on_actionExportCommand_triggered();
+    void on_actionRefreshIWADs_triggered();
     void on_actionOpenIWADsFolder_triggered();
     void on_actionOpenConsole_triggered();
 

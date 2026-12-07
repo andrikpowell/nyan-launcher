@@ -29,13 +29,13 @@ void MainWindow::setStyles()
                                      datafolder +
                                      "\n"
                                      "CMD + O will open this folder in Finder\n\n"
-                                     "Then restart the Launcher");
+                                     "CTRL + R will refresh the IWAD List");
 #elif defined Q_OS_WIN
     ui->tooltip_textBrowser->setFontPointSize(8);
     ui->tooltip_textBrowser->setText("Don't see any IWAD?     ^\n\n"
                                      "Put your IWADs in the same folder as the Launcher\n"
                                      "CTRL + O will show you this folder\n\n"
-                                     "Then restart the Launcher");
+                                     "CTRL + R will refresh the IWAD List");
 #else
     ui->tooltip_textBrowser->setFontPointSize(7.5);
     ui->tooltip_textBrowser->setText("Don't see any IWAD?     ^\n\n"
@@ -43,7 +43,7 @@ void MainWindow::setStyles()
                                      datafolder +
                                      "\n"
                                      "CTRL + O will show you this folder\n\n"
-                                     "Then restart the Launcher");
+                                     "CTRL + R will refresh the IWAD List");
 #endif
 
     if (settings->value("theme") == "light") setLightStyle();

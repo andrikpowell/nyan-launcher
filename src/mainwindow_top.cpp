@@ -1,5 +1,31 @@
 #include "mainwindow.h"
 
+void MainWindow::refreshIwads()
+{
+    QString selectedIwad = ui->iwad_comboBox->currentData(Qt::ToolTipRole).toString();
+    QFileInfoList IWADs = findIwads();
+    QStringList IWADnames = findIwads_NiceNames();
+
+    // Clear IWAD list
+    ui->iwad_comboBox->clear();
+
+    // Populate IWAD list
+    for (int i = 0; i < IWADs.count(); i++)
+    {
+        ui->iwad_comboBox->addItem(IWADnames[i]);
+        ui->iwad_comboBox->setItemData(i, IWADs[i].baseName().toLower(), Qt::UserRole);
+        ui->iwad_comboBox->setItemData(i, IWADs[i].absoluteFilePath(), Qt::ToolTipRole);
+    }
+
+    // Restore previously selected IWAD
+    int selectedIndex = ui->iwad_comboBox->findData(selectedIwad, Qt::ToolTipRole);
+    if (selectedIndex >= 0) ui->iwad_comboBox->setCurrentIndex(selectedIndex);
+
+    // If no IWAD found, show a tool tip
+    if (ui->iwad_comboBox->count() == 0) ui->tooltip_textBrowser->show();
+    else ui->tooltip_textBrowser->hide();
+}
+
 // If the IWAD selected changes
 void MainWindow::on_iwad_comboBox_currentIndexChanged(int index)
 {
