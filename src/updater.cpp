@@ -1,6 +1,19 @@
 #include "updater.h"
 #include <mainwindow.h>
 
+static bool updateAvailable(QString current, QString latest)
+{
+    QRegularExpression versionPattern("(\\d+(?:\\.\\d+)*)");
+    QRegularExpressionMatch currentMatch = versionPattern.match(current);
+    QRegularExpressionMatch latestMatch = versionPattern.match(latest);
+
+    if (!currentMatch.hasMatch() || !latestMatch.hasMatch()) return false;
+
+    QVersionNumber currentVersion = QVersionNumber::fromString(currentMatch.captured(1));
+    QVersionNumber latestVersion = QVersionNumber::fromString(latestMatch.captured(1));
+    return QVersionNumber::compare(currentVersion, latestVersion) < 0;
+}
+
 QString getLatestLauncherVersion()
 {
     QString portversion = getGameVersion();
@@ -49,7 +62,7 @@ bool updateLauncherDialog(bool manualReq)
         msgBox.addButton("Close", QMessageBox::NoRole);
         msgBox.exec();
     }
-    else if (current != latest && latest != "")
+    else if (updateAvailable(current, latest))
     {
         msgBox.setInformativeText("Available: " + latest +
                                   "\n\n"
@@ -172,7 +185,7 @@ bool updateGameDialog(bool manualReq)
         msgBox.addButton("Close", QMessageBox::NoRole);
         msgBox.exec();
     }
-    else if (current != latest && latest != "")
+    else if (updateAvailable(current, latest))
     {
 #if defined(Q_OS_WIN)
         msgBox.setInformativeText("Available: " + latest +

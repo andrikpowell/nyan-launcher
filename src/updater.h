@@ -10,6 +10,7 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatchIterator>
 #include <QSettings>
+#include <QVersionNumber>
 #include <QtNetwork>
 
 QString getLatestLauncherVersion();
