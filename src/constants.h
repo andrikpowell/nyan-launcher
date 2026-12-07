@@ -5,7 +5,7 @@
 #include <QStandardPaths>
 #include <QStringList>
 
-const QString version = "v1.5.1";
+const QString version = "v1.5.0";
 
 const QString LAUNCHER_REPO = "https://github.com/andrikpowell/nyan-launcher";
 const QString LAUNCHER_API = "https://api.github.com/repos/andrikpowell/nyan-launcher/releases/latest";
@@ -67,8 +67,8 @@ const QString DEFAULT_TOGGLE2ARG = "-nomonsters";
 const QString DEFAULT_TOGGLE3TEXT = "Respawn Monsters";
 const QString DEFAULT_TOGGLE3ARG = "-respawn";
 
-const QString DEFAULT_TOGGLE4TEXT = "Solo-Net";
-const QString DEFAULT_TOGGLE4ARG = "-solo-net";
+const QString DEFAULT_TOGGLE4TEXT = "Coop Spawns";
+const QString DEFAULT_TOGGLE4ARG = "-coop_spawns";
 
 const QString STATE_HEADER = "nyanlauncherstatev2";
 const QString HISTORY_HEADER = "nyanlauncherhistoryv2";

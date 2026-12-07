@@ -27,24 +27,23 @@ jobs:
       - name: Set reference slug
         run: echo "REF_SLUG=${GITHUB_REF////_}" >> $GITHUB_ENV
 
-      - uses: msys2/setup-msys2@66cd2cce69caa17b53920067426061ca1de3a884
+      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           path-type: minimal
           update: true
           install: >-
-            mingw-w64-x86_64-qt5-static
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-openssl
+            mingw-w64-ucrt-x86_64-qt5-static
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-openssl
             make
             zip
 
       - name: Build
         shell: msys2 {0}
         run: |
-          export PATH="/mingw64/bin:$PATH"
-          export PATH="/mingw64/qt5-static/bin:$PATH"
+          export PATH="/ucrt64/qt5-static/bin:/ucrt64/bin:$PATH"
 
           cd src
           mkdir build
@@ -55,7 +54,7 @@ jobs:
           zip -j nyan-launcher-${{ env.REF_SLUG }}-win64.zip release/nyan-launcher.exe
 
       - name: Store build as artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: nyan-launcher-dev-${{ env.REF_SLUG }}-win64
           path: src\build\nyan-launcher-${{ env.REF_SLUG }}-win64.zip
@@ -76,7 +75,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@bcb88e3bed2e992f5f9e24c0f9e364a231d278eb
+        uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125
         with:
           version: '6.8.*'
           host: 'linux'
@@ -107,7 +106,7 @@ jobs:
               --icon-file=../../dist/icons/com.andrikpowell.nyan-launcher.svg
 
       - name: Store build as artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: nyan-launcher-dev-linux
           path: src/build/Nyan-Launcher-x86_64.AppImage
@@ -122,13 +121,13 @@ jobs:
 
   build-macos:
     name: MacOS
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@bcb88e3bed2e992f5f9e24c0f9e364a231d278eb
+        uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125
         with:
           aqtversion: '==3.1.*'
           version: '6.2.0'
@@ -155,7 +154,7 @@ jobs:
             ./nyan-launcher.app
 
       - name: Store build as artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: nyan-launcher-dev-mac
           path: src/build/nyan-launcher-${{ env.REF_SLUG }}-mac.dmg
